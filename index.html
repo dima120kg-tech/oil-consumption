@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06182a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Oil Consumption">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>Oil Consumption</title>
+</head>
+<body>
+  <main class="app">
+    <section class="panel">
+      <h1><span>▦</span> ВБИВАЕМ ВРЕМЯ ПО АМОСУ</h1>
+      <div class="time-head"><span></span><span>Часы по амосу</span><span>Минуты по AMOS</span></div>
+      <div class="time-row">
+        <label for="actualHours">Выполняющий OIL</label>
+        <div class="stepper"><button data-step="actualHours" data-delta="-1" aria-label="Уменьшить часы">−</button><input id="actualHours" inputmode="numeric" type="number" step="1" value="30187"><button data-step="actualHours" data-delta="1" aria-label="Увеличить часы">+</button></div>
+        <div class="stepper"><button data-step="actualMinutes" data-delta="-1" aria-label="Уменьшить минуты">−</button><input id="actualMinutes" inputmode="numeric" type="number" min="0" max="59" step="1" value="17"><button data-step="actualMinutes" data-delta="1" aria-label="Увеличить минуты">+</button></div>
+      </div>
+      <div class="time-row">
+        <label for="previousHours">Предыдущий OIL</label>
+        <div class="stepper"><button data-step="previousHours" data-delta="-1" aria-label="Уменьшить часы">−</button><input id="previousHours" inputmode="numeric" type="number" step="1" value="30181"><button data-step="previousHours" data-delta="1" aria-label="Увеличить часы">+</button></div>
+        <div class="stepper"><button data-step="previousMinutes" data-delta="-1" aria-label="Уменьшить минуты">−</button><input id="previousMinutes" inputmode="numeric" type="number" min="0" max="59" step="1" value="17"><button data-step="previousMinutes" data-delta="1" aria-label="Увеличить минуты">+</button></div>
+      </div>
+      <div class="minute-conversion">
+        <span>Переведены минуты</span>
+        <b id="actualFraction">0.28333333</b>
+        <b id="previousFraction">0.28333333</b>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span>▱</span> ГОТОВАЯ ТАБЛИЦА ДЛЯ ВВОДА В КАРТУ</h2>
+      <div class="summary-row"><span>TAN at actual OIL CHECK, FLIGHT HOURS</span><output id="tan">30187.283</output></div>
+      <div class="summary-row"><span>TAH at last OIL CHECK, FLIGHT HOURS</span><output id="tah">30181.283</output></div>
+      <div class="summary-row"><span>D TAH =TAN at actual OIL CHECK - TAH at last CECK, FLIGHT HOURS</span><output id="dtah">6,00</output></div>
+
+      <div class="engines">
+        <article class="engine">
+          <h3>ENGINE #1</h3>
+          <label for="q1">Q, QUARTS</label>
+          <div class="stepper quart"><button data-step="q1" data-delta="-0.1" aria-label="Уменьшить Q двигателя 1">−</button><input id="q1" inputmode="decimal" type="text" value="1,4"><button data-step="q1" data-delta="0.1" aria-label="Увеличить Q двигателя 1">+</button></div>
+          <div id="result1" class="result good"><span>C=Q/DTAN, QUARTS PER HOUR</span><strong id="rate1">0,233</strong><b id="status1">✓ НОРМА</b></div>
+        </article>
+        <article class="engine">
+          <h3>ENGINE #2</h3>
+          <label for="q2">Q, QUARTS</label>
+          <div class="stepper quart"><button data-step="q2" data-delta="-0.1" aria-label="Уменьшить Q двигателя 2">−</button><input id="q2" inputmode="decimal" type="text" value="1,4"><button data-step="q2" data-delta="0.1" aria-label="Увеличить Q двигателя 2">+</button></div>
+          <div id="result2" class="result good"><span>C=Q/DTAN, QUARTS PER HOUR</span><strong id="rate2">0,233</strong><b id="status2">✓ НОРМА</b></div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+  <script src="app.js"></script>
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body>
+</html>

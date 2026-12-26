@@ -1,0 +1,10 @@
+{
+  "name": "Oil Consumption",
+  "short_name": "Oil",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#041322",
+  "theme_color": "#06182a",
+  "icons": []
+}
