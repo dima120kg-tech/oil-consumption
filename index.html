@@ -6,29 +6,24 @@
   <meta name="theme-color" content="#06182a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Расход масла">
+  <meta name="apple-mobile-web-app-title" content="Oil">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
-  <title>Расход масла</title>
+  <title>Oil</title>
 </head>
 <body>
   <main class="app">
-    <header class="hero">
-      <div class="brand">ATR 72 <small>TECH LIBRARY</small></div>
-      <div class="appname"><span class="oil-icon">◉</span> Расход масла</div>
-    </header>
-
     <section class="panel">
       <h1><span>▦</span> ВБИВАЕМ ВРЕМЯ ПО АМОСУ</h1>
-      <div class="time-head"><span></span><span>Часы по амосу</span><span>Минуты по AMOS</span></div>
+      <div class="time-head"><span>Часы по AMOS</span><span>Минуты по AMOS</span></div>
       <div class="time-row">
-        <label for="actualHours">Выполняющий OIL</label>
+        <label>Выполняющий OIL</label>
         <div class="stepper"><button data-step="actualHours" data-delta="-1" aria-label="Уменьшить часы">−</button><input id="actualHours" inputmode="numeric" type="number" step="1" value="30187"><button data-step="actualHours" data-delta="1" aria-label="Увеличить часы">+</button></div>
         <div class="stepper"><button data-step="actualMinutes" data-delta="-1" aria-label="Уменьшить минуты">−</button><input id="actualMinutes" inputmode="numeric" type="number" min="0" max="59" step="1" value="17"><button data-step="actualMinutes" data-delta="1" aria-label="Увеличить минуты">+</button></div>
       </div>
       <div class="time-row">
-        <label for="previousHours">Предыдущий OIL</label>
+        <label>Предыдущий OIL</label>
         <div class="stepper"><button data-step="previousHours" data-delta="-1" aria-label="Уменьшить часы">−</button><input id="previousHours" inputmode="numeric" type="number" step="1" value="30181"><button data-step="previousHours" data-delta="1" aria-label="Увеличить часы">+</button></div>
         <div class="stepper"><button data-step="previousMinutes" data-delta="-1" aria-label="Уменьшить минуты">−</button><input id="previousMinutes" inputmode="numeric" type="number" min="0" max="59" step="1" value="17"><button data-step="previousMinutes" data-delta="1" aria-label="Увеличить минуты">+</button></div>
       </div>
@@ -59,11 +54,9 @@
           <div id="result2" class="result good"><span>C=Q/DTAN, QUARTS PER HOUR</span><strong id="rate2">0,233</strong><b id="status2">✓ НОРМА</b></div>
         </article>
       </div>
-      <div class="limit">ⓘ &nbsp; Допустимый предел: <strong>0.24</strong> Quarts per Hour</div>
     </section>
 
-    <footer>Офлайн-калькулятор. Результаты необходимо сверять с действующей утверждённой документацией и процедурами.</footer>
-  </main>
+    </main>
   <script src="app.js"></script>
 </body>
 </html>
