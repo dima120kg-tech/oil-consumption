@@ -6,13 +6,19 @@
   <meta name="theme-color" content="#06182a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Oil Consumption">
+  <meta name="apple-mobile-web-app-title" content="Расход масла">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
-  <title>Oil Consumption</title>
+  <title>Расход масла</title>
 </head>
 <body>
   <main class="app">
+    <header class="hero">
+      <div class="brand">ATR 72 <small>TECH LIBRARY</small></div>
+      <div class="appname"><span class="oil-icon">◉</span> Расход масла</div>
+    </header>
+
     <section class="panel">
       <h1><span>▦</span> ВБИВАЕМ ВРЕМЯ ПО АМОСУ</h1>
       <div class="time-head"><span></span><span>Часы по амосу</span><span>Минуты по AMOS</span></div>
@@ -43,20 +49,21 @@
         <article class="engine">
           <h3>ENGINE #1</h3>
           <label for="q1">Q, QUARTS</label>
-          <div class="stepper quart"><button data-step="q1" data-delta="-0.1" aria-label="Уменьшить Q двигателя 1">−</button><input id="q1" inputmode="decimal" type="text" value="1,4"><button data-step="q1" data-delta="0.1" aria-label="Увеличить Q двигателя 1">+</button></div>
+          <div class="stepper quart"><button data-step="q1" data-delta="-0.1" aria-label="Уменьшить Q двигателя 1">−</button><input id="q1" inputmode="decimal" type="number" min="0" step="0.1" value="1.4"><button data-step="q1" data-delta="0.1" aria-label="Увеличить Q двигателя 1">+</button></div>
           <div id="result1" class="result good"><span>C=Q/DTAN, QUARTS PER HOUR</span><strong id="rate1">0,233</strong><b id="status1">✓ НОРМА</b></div>
         </article>
         <article class="engine">
           <h3>ENGINE #2</h3>
           <label for="q2">Q, QUARTS</label>
-          <div class="stepper quart"><button data-step="q2" data-delta="-0.1" aria-label="Уменьшить Q двигателя 2">−</button><input id="q2" inputmode="decimal" type="text" value="1,4"><button data-step="q2" data-delta="0.1" aria-label="Увеличить Q двигателя 2">+</button></div>
+          <div class="stepper quart"><button data-step="q2" data-delta="-0.1" aria-label="Уменьшить Q двигателя 2">−</button><input id="q2" inputmode="decimal" type="number" min="0" step="0.1" value="1.4"><button data-step="q2" data-delta="0.1" aria-label="Увеличить Q двигателя 2">+</button></div>
           <div id="result2" class="result good"><span>C=Q/DTAN, QUARTS PER HOUR</span><strong id="rate2">0,233</strong><b id="status2">✓ НОРМА</b></div>
         </article>
       </div>
+      <div class="limit">ⓘ &nbsp; Допустимый предел: <strong>0.24</strong> Quarts per Hour</div>
     </section>
 
+    <footer>Офлайн-калькулятор. Результаты необходимо сверять с действующей утверждённой документацией и процедурами.</footer>
   </main>
   <script src="app.js"></script>
-  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>

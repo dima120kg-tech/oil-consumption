@@ -1,9 +1,26 @@
-Oil Consumption PWA
+РАСХОД МАСЛА — первая офлайн PWA-версия
 
-Files: index.html, style.css, app.js, sw.js, manifest.webmanifest.
+Содержимое:
+- index.html, style.css, app.js — приложение
+- sw.js — кэширование для офлайн-работы
+- manifest.webmanifest — установка как приложение
 
-Deploy to GitHub Pages from branch main, folder /(root).
+РАЗРАБОТКА НА WINDOWS:
+1. Распакуйте архив в отдельную папку.
+2. Установите Node.js LTS с https://nodejs.org/ (либо используйте Python, если он уже установлен).
+3. Откройте PowerShell в папке проекта.
+4. Выполните: python -m http.server 8000
+   Если команда python не работает: py -m http.server 8000
+5. На компьютере откройте http://localhost:8000
 
-Calculation behavior: TAN and TAH are shown with 2 decimals; D TAH with 2 decimals; C = Q / D TAH with 3 decimals. Q step buttons change by 0.1 quart and manual entry accepts one decimal place. Calculations use full precision; the status threshold is evaluated against the unrounded rate (green below 0.24, red at or above 0.24).
+ДЛЯ ПРОВЕРКИ НА IPHONE:
+PWA нужно открыть по HTTPS-адресу. localhost на компьютере не является localhost на iPhone.
+На следующем этапе настроим публикацию/локальную сеть с HTTPS и установку через Safari → Поделиться → На экран «Домой».
+После первого успешного открытия и кэширования основные функции доступны офлайн.
 
-This is a calculation aid/prototype, not certified aviation software. Always verify results against current approved procedures and documentation.
+ВАЖНО:
+- Это прототип для проверки интерфейса и арифметики, не сертифицированное авиационное ПО.
+- Порог отображения реализован как красный при C >= 0.24 и зелёный при C < 0.24.
+- Время переводится как минуты / 60; TAN = часы + переведённые минуты; D TAH = TAN - TAH; C = Q / D TAH. D TAH отображается с двумя знаками после запятой; расчёт выполняется с полной точностью.
+- Не используйте результат вместо утверждённых процедур/документации.
+- Все данные сохраняются в локальном хранилище браузера на устройстве. Очистка данных сайта может удалить историю; делайте экспорт резервной копии.
