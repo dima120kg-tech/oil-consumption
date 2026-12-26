@@ -15,8 +15,8 @@ function recalc() {
 
   $("actualFraction").textContent = fmt(am / 60, 8);
   $("previousFraction").textContent = fmt(pm / 60, 8);
-  $("tan").textContent = fmt(actual, 3);
-  $("tah").textContent = fmt(previous, 3);
+  $("tan").textContent = fmt(actual, 2);
+  $("tah").textContent = fmt(previous, 2);
   $("dtah").textContent = fmt(dtah, 2);
 
   [1, 2].forEach(i => {
